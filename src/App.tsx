@@ -9,7 +9,12 @@ import {
   TaskItem,
   ThemeMode,
 } from './agenda/types';
-import { createEmptyData, loadAgendaData, saveAgendaData } from './agenda/utils';
+import {
+  createEmptyData,
+  createExampleAgendaData,
+  loadAgendaData,
+  saveAgendaData,
+} from './agenda/utils';
 import { HomeView } from './agenda/HomeView';
 import { ScheduleView } from './agenda/ScheduleView';
 import { TasksView } from './agenda/TasksView';
@@ -344,7 +349,10 @@ export default function App() {
   return (
     <AgendaErrorBoundary>
     <div className="min-h-screen w-full bg-[var(--clay-desk)] flex justify-center transition-colors duration-300">
-      <div className="w-full max-w-[440px] min-h-screen bg-[var(--clay-bg)] text-[var(--clay-text)] flex flex-col relative shadow-[0_0_48px_rgba(42,89,59,0.12)] transition-colors duration-300">
+      <div
+        className="w-full max-w-[440px] min-h-screen bg-[var(--clay-bg)] text-[var(--clay-text)] flex flex-col relative shadow-[0_0_48px_rgba(42,89,59,0.12)] transition-colors duration-300"
+        style={{ paddingTop: 'var(--safe-area-inset-top, env(safe-area-inset-top, 0px))' }}
+      >
         <main className="flex-1 overflow-y-auto agenda-scrollbar">
           {activeTab === 'beranda' && (
             <HomeView
@@ -440,6 +448,9 @@ export default function App() {
                   setting: { ...prev.setting, lastBackupAt: stamp },
                 }));
               }}
+              onLoadExampleData={() =>
+                setData((prev) => createExampleAgendaData(prev.setting))
+              }
               onResetAll={() => setData(createEmptyData())}
             />
           )}
@@ -447,7 +458,10 @@ export default function App() {
 
         {/* Bottom navigation mengambang berbentuk clay */}
         {showBottomBar && (
-          <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[416px] z-40 pointer-events-none">
+          <div
+            className="fixed left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[416px] z-40 pointer-events-none"
+            style={{ bottom: 'calc(1rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))' }}
+          >
             <nav
               aria-label="Navigasi utama"
               className="clay-nav pointer-events-auto grid grid-cols-5 p-1.5 gap-1"

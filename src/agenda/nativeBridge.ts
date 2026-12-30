@@ -1,4 +1,4 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { LocalNotifications, LocalNotificationSchema } from '@capacitor/local-notifications';
@@ -25,12 +25,16 @@ export async function syncAgendaStatusBar(isDark: boolean): Promise<void> {
   if (meta) {
     meta.setAttribute('content', color);
   }
+  document.documentElement.style.backgroundColor = color;
 
   if (!Capacitor.isNativePlatform()) return;
 
   try {
-    await StatusBar.setBackgroundColor({ color });
+    await StatusBar.setOverlaysWebView({ overlay: true });
     await StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
+    await SystemBars.setStyle({
+      style: isDark ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
+    });
   } catch {
     // Abaikan jika platform tidak mendukung kustomisasi status bar
   }

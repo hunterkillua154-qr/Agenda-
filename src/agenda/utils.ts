@@ -243,6 +243,82 @@ export function createStarterData(): AgendaData {
   };
 }
 
+export function createExampleAgendaData(
+  currentSetting?: AgendaData['setting']
+): AgendaData {
+  const starter = createStarterData();
+  const base = todayIso();
+  const thisWeek = getWeekStartIso(base);
+  const lastWeek = addDaysIso(thisWeek, -7);
+
+  return {
+    ...starter,
+    schedules: [
+      ...starter.schedules,
+      { id: 8, subjectId: 6, dayOfWeek: 3, startMinutes: 555, endMinutes: 645, room: 'R. 206', teacher: 'Bu Dewi', notes: 'Bawa buku praktikum' },
+      { id: 9, subjectId: 3, dayOfWeek: 5, startMinutes: 540, endMinutes: 630, room: 'R. 202', teacher: 'Ms. Nadia', notes: 'Latihan speaking' },
+    ],
+    tasks: [
+      ...starter.tasks,
+      {
+        id: 4,
+        subjectId: 4,
+        title: 'Catatan rumus fluida statis',
+        description: 'Ringkasan tekanan hidrostatis dan hukum Pascal.',
+        dueDate: addDaysIso(base, -2),
+        dueTime: '19:00',
+        priority: 'MEDIUM',
+        isCompleted: true,
+        reminderEnabled: false,
+        reminderOffsetMinutes: 1440,
+      },
+    ],
+    exams: [
+      ...starter.exams,
+      {
+        id: 3,
+        subjectId: 1,
+        title: 'UH Peluang & Statistika',
+        topicScope: 'Rata-rata, Median, Modus & Permutasi',
+        examDate: addDaysIso(base, -10),
+        examTime: '08:00',
+        studyNotes: 'Sudah selesai dikerjakan dan dibahas di kelas.',
+        reminder14dEnabled: false,
+        reminder3dEnabled: false,
+        reminder1dEnabled: false,
+        isCompleted: true,
+      },
+    ],
+    reflections: [
+      {
+        id: 1,
+        weekStartIso: thisWeek,
+        learnedText: 'Mulai terbiasa mencicil latihan trigonometri sedikit demi sedikit setiap sore.',
+        improveText: 'Kurangi menunda rangkuman Bahasa Indonesia agar tidak menumpuk malam hari.',
+        updatedAt: new Date().toISOString(),
+      },
+      {
+        id: 2,
+        weekStartIso: lastWeek,
+        learnedText: 'Membuat checklist belajar sebelum ulangan membantu fokus ke materi inti.',
+        improveText: 'Perlu tidur lebih awal sebelum hari ulangan pagi.',
+        updatedAt: new Date().toISOString(),
+      },
+    ],
+    grades: [
+      ...starter.grades,
+      { id: 4, subjectId: 1, examId: 3, title: 'UH Peluang & Statistika', score: 88, dateIso: addDaysIso(base, -10) },
+      { id: 5, subjectId: 2, examId: null, title: 'UH Teks Eksposisi', score: 86, dateIso: addDaysIso(base, -16) },
+      { id: 6, subjectId: 4, examId: null, title: 'Kuis Gaya Gesek', score: 81, dateIso: addDaysIso(base, -7) },
+    ],
+    gradeTargets: [
+      ...starter.gradeTargets,
+      { subjectId: 2, targetScore: 85 },
+    ],
+    setting: currentSetting ? { ...currentSetting } : starter.setting,
+  };
+}
+
 export function getWeekStartIso(dateIso: string): string {
   const dt = parseIsoDate(dateIso);
   const jsDay = dt.getDay();

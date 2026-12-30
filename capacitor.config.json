@@ -11,9 +11,13 @@
       "smallIcon": "ic_stat_mimi",
       "iconColor": "#315F4A"
     },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "LIGHT"
+    },
     "StatusBar": {
-      "overlaysWebView": false,
-      "backgroundColor": "#FFF8E8",
+      "overlaysWebView": true,
       "style": "LIGHT"
     }
   }
